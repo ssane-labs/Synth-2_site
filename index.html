@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://sanelabs.org/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sane Labs — four models trained from scratch, none of them inheriting a single parameter from anywhere else.">
+<meta property="og:image:alt" content="Sane Labs — five models trained from scratch, none of them inheriting a single parameter from anywhere else.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sane Labs">
 <meta name="twitter:description" content="Small language models trained from scratch. A register of the work.">
@@ -257,7 +257,9 @@ section{padding:88px 0 0}
     <svg class="glyph" viewBox="0 0 22 22" aria-hidden="true"><circle class="ring" cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3.4 2.8"></circle><circle cx="11" cy="11" r="3.4" fill="var(--accent)"></circle></svg>
     Sane Labs
   </a>
+  <a class="link" href="./synth-1/"><span>Synth-1</span><svg class="arw" width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <a class="link" href="./synth-2/"><span>Synth-2</span><svg class="arw" width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="link" href="./saga/"><span>Saga</span><svg class="arw" width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <a class="link" href="./learn/"><span>Learn</span><svg class="arw" width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div>
 
@@ -273,7 +275,9 @@ section{padding:88px 0 0}
       <a href="#studio"><i>02</i><span>Studio</span></a>
       <a href="#contact"><i>03</i><span>Contact</span></a>
       <a href="./notes/"><i>04</i><span>Notes</span></a>
+      <a href="./synth-1/"><i>→</i><span>Synth-1</span></a>
       <a href="./synth-2/"><i>→</i><span>Synth-2 run log</span></a>
+      <a href="./saga/"><i>→</i><span>Saga</span></a>
       <a href="./learn/"><i>→</i><span>Learn</span></a>
     </nav>
     <div class="progress" aria-hidden="true"><i id="prog"></i></div>
@@ -283,9 +287,9 @@ section{padding:88px 0 0}
   <main class="col">
     <header class="masthead">
       <h1 class="split-chars">Small models that read before they answer.</h1>
-      <p class="lede anim">Four models, each larger than the last, none of them inheriting a single parameter from anywhere else. The thesis does not change with scale: put the knowledge in the context, not in the weights — then the model's job is to read carefully and to stop at the edge of what it was given.</p>
+      <p class="lede anim">Five models, each larger than the last, none of them inheriting a single parameter from anywhere else. The thesis does not change with scale: put the knowledge in the context, not in the weights — then the model's job is to read carefully and to stop at the edge of what it was given.</p>
       <dl class="facts anim">
-        <div><dt>Models</dt><dd>4</dd></div>
+        <div><dt>Models</dt><dd>5</dd></div>
         <div><dt>Largest</dt><dd>1.23B</dd></div>
         <div><dt>Published</dt><dd>2</dd></div>
         <div><dt>Borrowed weights</dt><dd>0</dd></div>
@@ -300,7 +304,7 @@ section{padding:88px 0 0}
 
     <section id="models">
       <div class="sec-mark"><i>01</i><h2>The models</h2><span class="bar"></span></div>
-      <p class="sec-note anim">Two are on Hugging Face under Apache-2.0, run on a CPU, and open in Colab in one click. One is kept private. One is still training.</p>
+      <p class="sec-note anim">Two are on Hugging Face under Apache-2.0, run on a CPU, and open in Colab in one click. Two are kept private. One is still training.</p>
 
       <article class="entry">
         <div class="count"><b>46.7M</b><span>parameters</span></div>
@@ -360,6 +364,24 @@ section{padding:88px 0 0}
       </article>
 
       <article class="entry">
+        <div class="count"><b>579M</b><span>parameters</span></div>
+        <div>
+          <div class="entry-head"><h3>Synth-1</h3><span class="state closed">Private</span></div>
+          <p>Synth-2's design at half the size, with web search built into its vocabulary: it searches, opens the pages, answers from them and hedges where its own uncertainty is high. Its training chain finished in November; on multi-hop questions with live search it gets 39.8% of HotpotQA right and states a wrong answer as fact on 3.1%.</p>
+          <dl class="spec">
+            <div><dt>Shape</dt><dd>20 × 640</dd></div>
+            <div><dt>Active</dt><dd>~159M of 579M</dd></div>
+            <div><dt>Experts</dt><dd>12 + 1 shared</dd></div>
+            <div><dt>Trained on</dt><dd>≈12.9B tokens</dd></div>
+            <div><dt>Stack</dt><dd>JAX · TPU v5e-8</dd></div>
+          </dl>
+          <div class="go">
+            <a class="link" href="./synth-1/"><span>Results and method</span><svg class="arw" width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry">
         <div class="count"><b>1.23B</b><span>parameters</span></div>
         <div>
           <div class="entry-head"><h3>Synth-2</h3><span class="state running">In training</span></div>
@@ -380,6 +402,16 @@ section{padding:88px 0 0}
 
     <section id="studio">
       <div class="sec-mark"><i>02</i><h2>Alongside</h2><span class="bar"></span></div>
+      <article class="entry">
+        <div class="count"><b>4.66B</b><span>base model</span></div>
+        <div>
+          <div class="entry-head"><h3>Saga</h3><span class="state running">Early</span></div>
+          <p>The second line, and not from scratch: Qwen3.5-4B, an open Apache-2.0 model, fine-tuned with LoRA to keep an unlimited history by searching its own past. In the first measurements it found 36 of 40 answers in histories up to 100M tokens and made none up.</p>
+          <div class="go">
+            <a class="link" href="./saga/"><span>Plan and first numbers</span><svg class="arw" width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+      </article>
       <article class="entry" style="border-bottom:1px solid var(--rule)">
         <div class="count"><b>—</b><span>unreleased</span></div>
         <div>

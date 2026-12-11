@@ -1,10 +1,14 @@
 # sanelabs.org
 
-The Sane Labs site. Two pages, no build step.
+The Sane Labs site. Static pages, no build step.
 
-- `/` — the lab: the model line from Sane-47M through Synth-2, and Sane Studio.
+- `/` — the lab: the model line from Sane-47M through Synth-2, Saga, and Sane Studio.
 - `/synth-2/` — **Synth-2**, a 1.23B-parameter language model (≈330M active per token)
   trained from scratch. What it is for, and the real state of the pretraining run.
+- `/synth-1/` — **Synth-1**, the 579M search model (≈159M active) trained from scratch:
+  results of the finished v5 chain. Static numbers, dated.
+- `/saga/` — **Saga**, the second line: Qwen3.5-4B fine-tuned with LoRA for unlimited
+  history through searchable memory. Plan and first measurements, dated.
 - `/notes/` — working notes: what was measured this week and what it changed.
 
 The models themselves live on the Hub, and the training code in a separate repository.
