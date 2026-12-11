@@ -152,7 +152,6 @@ section{padding:88px 0 0}
 }
 .link:hover{color:var(--accent);border-color:var(--accent)}
 .link .arw{transition:transform .35s cubic-bezier(.22,1,.36,1)}
-.link:hover .arw{transform:translate(3px,-3px)}
 
 .note{
   border-left:2px solid var(--accent);padding:4px 0 4px 20px;margin-top:24px;
@@ -169,7 +168,7 @@ section{padding:88px 0 0}
 .contact-lines .v{font-size:16px}
 .contact-lines .arw{color:var(--ink-4);transition:transform .35s cubic-bezier(.22,1,.36,1),color .3s ease}
 .contact-lines a:hover .v{color:var(--accent)}
-.contact-lines a:hover .arw{transform:translate(3px,-3px);color:var(--accent)}
+.contact-lines a:hover .arw{color:var(--accent)}
 
 .tail{padding:70px 0 90px;font-family:var(--mono);font-size:11.5px;color:var(--ink-4);line-height:1.8;letter-spacing:.02em}
 
@@ -181,7 +180,7 @@ section{padding:88px 0 0}
   background:var(--paper-2);border-radius:2px;
   transition:background .35s ease,border-color .35s ease,transform .35s cubic-bezier(.22,1,.36,1);
 }
-.bigcta:hover{background:var(--accent-soft);border-color:var(--accent);transform:translateY(-2px)}
+.bigcta:hover{border-color:var(--accent)}
 .bigcta .k{grid-column:1;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;
   text-transform:uppercase;color:var(--ink-4)}
 .bigcta .t{grid-column:1;font-family:var(--serif);font-weight:330;font-size:clamp(26px,3.1vw,38px);
@@ -191,7 +190,7 @@ section{padding:88px 0 0}
 .bigcta .go{grid-column:2;grid-row:1/4;display:flex;align-items:center;justify-content:center;
   width:54px;height:54px;border:1px solid var(--rule);border-radius:50%;flex:none;color:var(--ink-3);
   transition:transform .35s cubic-bezier(.22,1,.36,1),color .3s ease,border-color .3s ease}
-.bigcta:hover .go{color:var(--accent);border-color:var(--accent);transform:translate(4px,-4px)}
+.bigcta:hover .go{color:var(--accent);border-color:var(--accent)}
 @media (max-width:980px){
   .bigcta{grid-template-columns:minmax(0,1fr);padding:24px 22px;margin-top:34px}
   .bigcta .go{grid-column:1;grid-row:auto;width:44px;height:44px;margin-top:6px}
@@ -236,10 +235,6 @@ section{padding:88px 0 0}
 .shell>*,.entry>*{min-width:0}
 .tablewrap{min-width:0}
 
-.cur,.cur-ring{position:fixed;top:0;left:0;z-index:200;pointer-events:none;border-radius:50%;opacity:0}
-.cur{width:6px;height:6px;background:var(--accent);margin:-3px 0 0 -3px}
-.cur-ring{width:36px;height:36px;border:1px solid var(--accent);margin:-18px 0 0 -18px}
-@media (pointer:coarse){.cur,.cur-ring{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script type="application/ld+json">
@@ -256,16 +251,14 @@ section{padding:88px 0 0}
 <body>
 
 <div class="glow" id="glow" aria-hidden="true"></div>
-<div class="cur" id="cur" aria-hidden="true"></div>
-<div class="cur-ring" id="curRing" aria-hidden="true"></div>
 
 <div class="topbar">
   <a class="brand" href="#top">
     <svg class="glyph" viewBox="0 0 22 22" aria-hidden="true"><circle class="ring" cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3.4 2.8"></circle><circle cx="11" cy="11" r="3.4" fill="var(--accent)"></circle></svg>
     Sane Labs
   </a>
-  <a class="link magnetic" href="./synth-2/"><span>Synth-2</span><svg class="arw" width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  <a class="link magnetic" href="./learn/"><span>Learn</span><svg class="arw" width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="link" href="./synth-2/"><span>Synth-2</span><svg class="arw" width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="link" href="./learn/"><span>Learn</span><svg class="arw" width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div>
 
 <div class="shell" id="top">
@@ -323,8 +316,8 @@ section{padding:88px 0 0}
             <div><dt>Weights</dt><dd>fp16, 105 MiB</dd></div>
           </dl>
           <div class="go">
-            <a class="link magnetic" href="https://huggingface.co/sekund0chka/sane-47m" target="_blank" rel="noopener noreferrer"><span>Model card</span><svg class="arw" width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <a class="link magnetic" href="https://colab.research.google.com/github/ssane-labs/Synth-2_site/blob/main/demo/try-sane.ipynb" target="_blank" rel="noopener noreferrer"><span>Run it in Colab</span><svg class="arw" width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="link" href="https://huggingface.co/sekund0chka/sane-47m" target="_blank" rel="noopener noreferrer"><span>Model card</span><svg class="arw" width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="link" href="https://colab.research.google.com/github/ssane-labs/Synth-2_site/blob/main/demo/try-sane.ipynb" target="_blank" rel="noopener noreferrer"><span>Run it in Colab</span><svg class="arw" width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </div>
       </article>
@@ -352,8 +345,8 @@ section{padding:88px 0 0}
             </table>
           </div>
           <div class="go">
-            <a class="link magnetic" href="https://huggingface.co/sekund0chka/sane-118m" target="_blank" rel="noopener noreferrer"><span>Model card</span><svg class="arw" width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <a class="link magnetic" href="https://colab.research.google.com/github/ssane-labs/Synth-2_site/blob/main/demo/try-sane.ipynb" target="_blank" rel="noopener noreferrer"><span>Run it in Colab</span><svg class="arw" width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="link" href="https://huggingface.co/sekund0chka/sane-118m" target="_blank" rel="noopener noreferrer"><span>Model card</span><svg class="arw" width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="link" href="https://colab.research.google.com/github/ssane-labs/Synth-2_site/blob/main/demo/try-sane.ipynb" target="_blank" rel="noopener noreferrer"><span>Run it in Colab</span><svg class="arw" width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </div>
       </article>
@@ -379,7 +372,7 @@ section{padding:88px 0 0}
             <div><dt>Stack</dt><dd>JAX · TPU v5e-8</dd></div>
           </dl>
           <div class="go">
-            <a class="link magnetic" href="./synth-2/"><span>Live run log</span><svg class="arw" width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="link" href="./synth-2/"><span>Live run log</span><svg class="arw" width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </div>
       </article>
@@ -558,32 +551,6 @@ section{padding:88px 0 0}
       }});
   });
 
-  if(window.matchMedia('(pointer:fine)').matches){
-    var cur=document.getElementById('cur'),ring=document.getElementById('curRing');
-    var cx=gsap.quickTo(cur,"x",{duration:.12,ease:"power3"}),cy=gsap.quickTo(cur,"y",{duration:.12,ease:"power3"}),
-        rx=gsap.quickTo(ring,"x",{duration:.5,ease:"power3"}),ry=gsap.quickTo(ring,"y",{duration:.5,ease:"power3"});
-    var over=0;
-    window.addEventListener('mousemove',function(e){cx(e.clientX);cy(e.clientY);rx(e.clientX);ry(e.clientY);});
-    document.querySelectorAll('a,button,.entry').forEach(function(node){
-      node.addEventListener('mouseenter',function(){
-        over++;gsap.to([cur,ring],{opacity:1,duration:.25,overwrite:"auto"});
-        gsap.to(ring,{scale:1.55,duration:.35,overwrite:"auto"});
-      });
-      node.addEventListener('mouseleave',function(){
-        over=Math.max(0,over-1);
-        if(!over){gsap.to([cur,ring],{opacity:0,duration:.25,overwrite:"auto"});gsap.to(ring,{scale:1,duration:.3,overwrite:"auto"});}
-      });
-    });
-    document.addEventListener('mouseleave',function(){over=0;gsap.to([cur,ring],{opacity:0,duration:.25});});
-    document.querySelectorAll('.magnetic').forEach(function(node){
-      var mx=gsap.quickTo(node,"x",{duration:.5,ease:"power3"}),my=gsap.quickTo(node,"y",{duration:.5,ease:"power3"});
-      node.addEventListener('mousemove',function(e){
-        var r=node.getBoundingClientRect();
-        mx((e.clientX-(r.left+r.width/2))*.25);my((e.clientY-(r.top+r.height/2))*.35);
-      });
-      node.addEventListener('mouseleave',function(){mx(0);my(0);});
-    });
-  }
 
   window.addEventListener('load',function(){ScrollTrigger.refresh();});
   }

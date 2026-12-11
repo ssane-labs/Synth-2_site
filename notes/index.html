@@ -152,7 +152,6 @@ section{padding:88px 0 0}
 }
 .link:hover{color:var(--accent);border-color:var(--accent)}
 .link .arw{transition:transform .35s cubic-bezier(.22,1,.36,1)}
-.link:hover .arw{transform:translate(3px,-3px)}
 
 .note{
   border-left:2px solid var(--accent);padding:4px 0 4px 20px;margin-top:24px;
@@ -169,7 +168,7 @@ section{padding:88px 0 0}
 .contact-lines .v{font-size:16px}
 .contact-lines .arw{color:var(--ink-4);transition:transform .35s cubic-bezier(.22,1,.36,1),color .3s ease}
 .contact-lines a:hover .v{color:var(--accent)}
-.contact-lines a:hover .arw{transform:translate(3px,-3px);color:var(--accent)}
+.contact-lines a:hover .arw{color:var(--accent)}
 
 .tail{padding:70px 0 90px;font-family:var(--mono);font-size:11.5px;color:var(--ink-4);line-height:1.8;letter-spacing:.02em}
 
@@ -212,10 +211,6 @@ section{padding:88px 0 0}
 .shell>*,.entry>*{min-width:0}
 .tablewrap{min-width:0}
 
-.cur,.cur-ring{position:fixed;top:0;left:0;z-index:200;pointer-events:none;border-radius:50%;opacity:0}
-.cur{width:6px;height:6px;background:var(--accent);margin:-3px 0 0 -3px}
-.cur-ring{width:36px;height:36px;border:1px solid var(--accent);margin:-18px 0 0 -18px}
-@media (pointer:coarse){.cur,.cur-ring{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 
