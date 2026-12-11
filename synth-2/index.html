@@ -120,7 +120,6 @@ h3{font-size:24px;line-height:1.26;font-weight:400;letter-spacing:-.01em}
 .glyph .ring{transform-origin:50% 50%;animation:spin 34s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .navlink{position:relative;font-size:14.5px;color:var(--ink-2);text-decoration:none;padding:4px 0;white-space:nowrap}
-.navlink::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.22,1,.36,1)}
 .navlink:hover{color:var(--accent)}
 .pill{
   position:relative;display:inline-flex;align-items:center;gap:9px;overflow:hidden;
@@ -469,6 +468,8 @@ footer{border-top:1px solid var(--line);padding:40px 0 72px}
     </span>
     <a class="navlink" href="#method">Method</a>
     <a class="navlink keep" href="#status">Run log</a>
+    <a class="navlink" href="../synth-1/">Synth-1</a>
+    <a class="navlink" href="../saga/">Saga</a>
     <a class="navlink" href="../notes/">Notes</a>
     <a class="navlink" href="../">Sane Labs</a>
     <a class="pill solid" href="#support"><span>Support<svg class="arw" width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
@@ -586,7 +587,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 72px}
       <div class="wont">
         <div class="wont-row"><span class="no">01</span><div><b>Beat Gemini on answer quality.</b><p>330M active parameters against models with hundreds of times more. Long synthesis, rare knowledge, fine language — not this weight class, and no architecture reverses that.</p></div></div>
         <div class="wont-row"><span class="no">02</span><div><b>Beat anyone on coverage.</b><p>Google has an index of the whole web. Synth-2 works with whatever results it is handed.</p></div></div>
-        <div class="wont-row"><span class="no">03</span><div><b>Arrive early.</b><p>The budget is thirteen billion tokens and the run is partway through it. The log below is the real state, not a launch countdown.</p></div></div>
+        <div class="wont-row"><span class="no">03</span><div><b>Arrive early.</b><p>The budget is about 105 billion tokens — raised from thirteen in November, after the benchmarks showed the gap to same-size models is mostly a gap in data seen. The run is about 7% of the way through it. The log below is the real state, not a launch countdown.</p></div></div>
       </div>
     </section>
   </div>
@@ -683,7 +684,7 @@ Canberra was laid out in 1913 [2].</pre></div>
         <div class="rail-track" id="railTrack">
           <div class="stage done"><span class="id">STAGE 0</span><h3>Infrastructure</h3><p>Tokenizer, corpus, checkpoints, measurement harness.</p><span class="st">done</span></div>
           <div class="stage done"><span class="id">STAGE A</span><h3>Ablations</h3><p>~50M model, configuration chosen by measurement.</p><span class="st">done</span></div>
-          <div class="stage now"><span class="id">STAGE B</span><h3>Pretraining</h3><p>13B tokens, curriculum 2k → 4k → 8k.</p><span class="st">running now</span></div>
+          <div class="stage now"><span class="id">STAGE B</span><h3>Pretraining</h3><p>~105B tokens, curriculum 2k → 4k → 8k.</p><span class="st">running now</span></div>
           <div class="stage"><span class="id">STAGE C</span><h3>Anneal</h3><p>Quality pass, and Russian arrives late by design.</p><span class="st">queued</span></div>
           <div class="stage"><span class="id">STAGE C2</span><h3>Context</h3><p>Stretch 8k → 32k, about 2% of the budget.</p><span class="st">queued</span></div>
           <div class="stage key"><span class="id">STAGE D1</span><h3>Grounded reading</h3><p>Answer only from sources; refuse without them.</p><span class="st">ships claims 1 & 2</span></div>
@@ -709,14 +710,15 @@ Canberra was laid out in 1913 [2].</pre></div>
     <div class="wrap">
       <section style="padding-top:0">
         <div class="sec-head">
-          <span class="label anim-up">Two open threads</span>
+          <span class="label anim-up">Open threads</span>
           <div class="rule"></div>
-          <h2 class="split-words">Both are one measurement from closing</h2>
+          <h2 class="split-words">What the next sessions have to settle</h2>
         </div>
         <div class="narrow open">
           <ul>
             <li><b>The router was under-counting its own load — found and fixed.</b> Expert load was being tallied after tokens had already been dropped for capacity, so an overloaded expert looked healthy and the balancing bias never corrected it. That is what held routed experts to about a fifth of the FFN output despite holding 1104M of the 1.23B parameters. The fix counts by demand instead, and the share now prints itself in every log line — so the next session confirms it for free, with no extra run.</li>
-            <li><b>Throughput: three suspects eliminated, one left.</b> Attention was cleared by measurement — 256-wide blocks beat all three alternatives, and switching blocking off makes the step 7.3% slower, so splash attention would win nothing. Expert capacity was cleared too: raising it would add 60% to the MoE cost to recover 14% of tokens. The last candidate is Newton–Schulz inside Muon, and the sweep that settles it is already staged — about half an hour.</li>
+            <li><b>Held-out loss went up after the mixture changed: 2.012 → 2.073.</b> On 24 November the training mixture was rebalanced towards knowledge — Wikipedia 10% as a new source, code down from 18% to 10% — while the held-out set is still measured on the old recipe, so code in it gets dearer. That is the most likely reason, not yet a proven one. A split of the held-out loss by source and a short anneal will tell.</li>
+            <li><b>Throughput: the step is now 550 ms.</b> Training moved onto the Synth-1 engine (FSDP on shard_map, experts laid out by gather) — the same parameters bit for bit, about twice as fast: 119K tokens a second, MFU 15% against 5.9% in September. Dropping activation recomputation measured 15% faster, but real training does not fit in a v5e chip's 16 GB without it, so it stays on.</li>
           </ul>
         </div>
       </section>
@@ -769,7 +771,7 @@ Canberra was laid out in 1913 [2].</pre></div>
               <span class="amt" id="costA">9.3 GB / ckpt</span>
             </div>
             <div class="cost">
-              <div><b>Compute past the free tier</b><p>Training runs in 9-hour Kaggle sessions on a weekly quota. Paid TPU time is what turns a five-week pretrain into a shorter one.</p></div>
+              <div><b>Compute past the free tier</b><p>Training runs in 9-hour Kaggle sessions on a weekly quota. About 1.5M steps are left — roughly 275 TPU hours, or some thirty Kaggle sessions. A dedicated TPU machine is what turns months into weeks.</p></div>
               <span class="amt">9 h / session</span>
             </div>
             <div class="cost">
