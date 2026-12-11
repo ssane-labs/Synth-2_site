@@ -1,14 +1,14 @@
 {
   "meta": {
-    "totalSteps": 200000,
+    "totalSteps": 1600000,
     "tokensPerStep": 65536,
     "stage": "B",
     "stageLabel": "Pretraining",
     "hardware": "Kaggle TPU v5e-8",
-    "mfu": 5.9,
-    "expertShare": 22.3,
+    "mfu": 15.0,
+    "expertShare": null,
     "checkpointGb": 9.3,
-    "checkpointNote": "step-82000, private"
+    "checkpointNote": "step-106073, private"
   },
   "points": [
     {
@@ -37,6 +37,12 @@
       "trendPer1k": 0.0018,
       "trendNote": "OLS over 17 samples, session of 7 Sep",
       "note": "16,000 further steps at the lowered LR moved nothing"
+    },
+    {
+      "step": 106073,
+      "loss": 2.073,
+      "recordedOn": "2026-11-25",
+      "note": "Resumed from step-78000 (2.012) on the Synth-1 engine; mixture rebalanced (Wikipedia 10%, code 18%→10%), held-out set still on the old recipe"
     }
   ]
 }

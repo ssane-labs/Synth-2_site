@@ -120,8 +120,7 @@ h3{font-size:24px;line-height:1.26;font-weight:400;letter-spacing:-.01em}
 .glyph .ring{transform-origin:50% 50%;animation:spin 34s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .navlink{position:relative;font-size:14.5px;color:var(--ink-2);text-decoration:none;padding:4px 0;white-space:nowrap}
-.navlink::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.22,1,.36,1)}
-.navlink:hover::after{transform:scaleX(1);transform-origin:left}
+.navlink:hover{color:var(--accent)}
 .pill{
   position:relative;display:inline-flex;align-items:center;gap:9px;overflow:hidden;
   border-radius:999px;font-size:15px;font-weight:500;font-family:inherit;
@@ -130,16 +129,13 @@ h3{font-size:24px;line-height:1.26;font-weight:400;letter-spacing:-.01em}
 }
 .pill span{position:relative;z-index:2;display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
 .pill::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.22,1,.36,1)}
-.pill:hover::before{transform:scaleY(1);transform-origin:top}
 .pill .arw{transition:transform .4s cubic-bezier(.22,1,.36,1)}
-.pill:hover .arw{transform:translateX(4px)}
 .pill.solid{background:var(--ink);color:var(--bg)}
 .pill.solid::before{background:var(--accent)}
 .pill.ghost{color:var(--ink-2);border-color:var(--line-2)}
 .pill.ghost::before{background:var(--bg-3)}
 .pill.accent{background:var(--accent);color:var(--bg)}
 .pill.accent::before{background:var(--ink)}
-.pill.accent:hover{color:var(--bg)}
 .pill:disabled{opacity:.45;cursor:not-allowed}
 .pill:disabled::before{transform:scaleY(0)}
 .bar .pill{padding:10px 18px;font-size:14px;flex:none}
@@ -168,11 +164,10 @@ h3{font-size:24px;line-height:1.26;font-weight:400;letter-spacing:-.01em}
 .composer input{flex:1;border:0;background:transparent;outline:none;font-family:inherit;font-size:17.5px;color:var(--ink);min-width:0;padding:9px 0}
 .composer input::placeholder{color:var(--ink-4)}
 .send{width:40px;height:40px;flex:none;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer;display:grid;place-items:center;transition:background-color .3s ease}
-.send:hover{background:var(--accent)}
 .send svg{width:17px;height:17px;display:block}
 .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
 .chip{border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:10px 20px;font-size:14.5px;color:var(--ink-2);cursor:pointer;font-family:inherit;transition:background-color .3s ease,color .3s ease,border-color .3s ease,transform .3s cubic-bezier(.22,1,.36,1)}
-.chip:hover{background:var(--bg-3);transform:translateY(-2px)}
+.chip:hover{background:var(--bg-3)}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
 /* answer */
@@ -232,7 +227,6 @@ section{padding:clamp(92px,10.5vw,150px) 0}
 
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;perspective:1400px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:38px 34px 42px;box-shadow:var(--shadow-card);transform-style:preserve-3d;will-change:transform,opacity;transition:box-shadow .5s cubic-bezier(.22,1,.36,1),border-color .5s ease}
-.card:hover{box-shadow:var(--shadow-lift);border-color:var(--line-2)}
 .card .tag{display:inline-block;font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:5px 13px;margin-bottom:20px}
 .card h3{margin-bottom:14px}
 .card p{font-size:16px;color:var(--ink-3);margin-top:14px}
@@ -365,11 +359,6 @@ svg .drop{stroke:var(--ink-4);stroke-width:1;stroke-dasharray:2 3}
 footer{border-top:1px solid var(--line);padding:40px 0 72px}
 .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:14px;color:var(--ink-4)}
 
-/* cursor — invisible unless over something interactive */
-.cur,.cur-ring{position:fixed;top:0;left:0;z-index:200;pointer-events:none;border-radius:50%;opacity:0}
-.cur{width:6px;height:6px;background:var(--accent);margin:-3px 0 0 -3px}
-.cur-ring{width:38px;height:38px;border:1px solid var(--accent);margin:-19px 0 0 -19px}
-@media (pointer:coarse){.cur,.cur-ring{display:none}}
 
 /* A grid item will not shrink below its own content unless told to, which is how
    the panels grew wider than their column and got clipped on a phone. */
@@ -467,8 +456,6 @@ footer{border-top:1px solid var(--line);padding:40px 0 72px}
   <div class="blob blob-2" id="blob2"></div>
 </div>
 
-<div class="cur" id="cur" aria-hidden="true"></div>
-<div class="cur-ring" id="curRing" aria-hidden="true"></div>
 
 <header class="bar" id="bar">
   <div class="bar-in">
@@ -481,9 +468,11 @@ footer{border-top:1px solid var(--line);padding:40px 0 72px}
     </span>
     <a class="navlink" href="#method">Method</a>
     <a class="navlink keep" href="#status">Run log</a>
+    <a class="navlink" href="../synth-1/">Synth-1</a>
+    <a class="navlink" href="../saga/">Saga</a>
     <a class="navlink" href="../notes/">Notes</a>
     <a class="navlink" href="../">Sane Labs</a>
-    <a class="pill solid magnetic" href="#support"><span>Support<svg class="arw" width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <a class="pill solid" href="#support"><span>Support<svg class="arw" width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   </div>
 </header>
 
@@ -499,13 +488,13 @@ footer{border-top:1px solid var(--line);padding:40px 0 72px}
       <form class="composer anim-up" id="composer" autocomplete="off">
         <span class="plus" aria-hidden="true">+</span>
         <input id="q" type="text" placeholder="Ask Synth-2" aria-label="Ask Synth-2">
-        <button class="send magnetic" type="submit" aria-label="Send">
+        <button class="send" type="submit" aria-label="Send">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3.5M8 3.5 4 7.5M8 3.5l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </button>
       </form>
       <div class="chips anim-up" role="group" aria-label="Example questions">
-        <button class="chip magnetic" data-ex="a" aria-pressed="true">When was Canberra founded?</button>
-        <button class="chip magnetic" data-ex="b" aria-pressed="false">A question the sources can't answer</button>
+        <button class="chip" data-ex="a" aria-pressed="true">When was Canberra founded?</button>
+        <button class="chip" data-ex="b" aria-pressed="false">A question the sources can't answer</button>
       </div>
 
       <div class="answer-card anim-up" id="card">
@@ -598,7 +587,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 72px}
       <div class="wont">
         <div class="wont-row"><span class="no">01</span><div><b>Beat Gemini on answer quality.</b><p>330M active parameters against models with hundreds of times more. Long synthesis, rare knowledge, fine language — not this weight class, and no architecture reverses that.</p></div></div>
         <div class="wont-row"><span class="no">02</span><div><b>Beat anyone on coverage.</b><p>Google has an index of the whole web. Synth-2 works with whatever results it is handed.</p></div></div>
-        <div class="wont-row"><span class="no">03</span><div><b>Arrive early.</b><p>The budget is thirteen billion tokens and the run is partway through it. The log below is the real state, not a launch countdown.</p></div></div>
+        <div class="wont-row"><span class="no">03</span><div><b>Arrive early.</b><p>The budget is about 105 billion tokens — raised from thirteen in November, after the benchmarks showed the gap to same-size models is mostly a gap in data seen. The run is about 7% of the way through it. The log below is the real state, not a launch countdown.</p></div></div>
       </div>
     </section>
   </div>
@@ -695,7 +684,7 @@ Canberra was laid out in 1913 [2].</pre></div>
         <div class="rail-track" id="railTrack">
           <div class="stage done"><span class="id">STAGE 0</span><h3>Infrastructure</h3><p>Tokenizer, corpus, checkpoints, measurement harness.</p><span class="st">done</span></div>
           <div class="stage done"><span class="id">STAGE A</span><h3>Ablations</h3><p>~50M model, configuration chosen by measurement.</p><span class="st">done</span></div>
-          <div class="stage now"><span class="id">STAGE B</span><h3>Pretraining</h3><p>13B tokens, curriculum 2k → 4k → 8k.</p><span class="st">running now</span></div>
+          <div class="stage now"><span class="id">STAGE B</span><h3>Pretraining</h3><p>~105B tokens, curriculum 2k → 4k → 8k.</p><span class="st">running now</span></div>
           <div class="stage"><span class="id">STAGE C</span><h3>Anneal</h3><p>Quality pass, and Russian arrives late by design.</p><span class="st">queued</span></div>
           <div class="stage"><span class="id">STAGE C2</span><h3>Context</h3><p>Stretch 8k → 32k, about 2% of the budget.</p><span class="st">queued</span></div>
           <div class="stage key"><span class="id">STAGE D1</span><h3>Grounded reading</h3><p>Answer only from sources; refuse without them.</p><span class="st">ships claims 1 & 2</span></div>
@@ -721,14 +710,15 @@ Canberra was laid out in 1913 [2].</pre></div>
     <div class="wrap">
       <section style="padding-top:0">
         <div class="sec-head">
-          <span class="label anim-up">Two open threads</span>
+          <span class="label anim-up">Open threads</span>
           <div class="rule"></div>
-          <h2 class="split-words">Both are one measurement from closing</h2>
+          <h2 class="split-words">What the next sessions have to settle</h2>
         </div>
         <div class="narrow open">
           <ul>
             <li><b>The router was under-counting its own load — found and fixed.</b> Expert load was being tallied after tokens had already been dropped for capacity, so an overloaded expert looked healthy and the balancing bias never corrected it. That is what held routed experts to about a fifth of the FFN output despite holding 1104M of the 1.23B parameters. The fix counts by demand instead, and the share now prints itself in every log line — so the next session confirms it for free, with no extra run.</li>
-            <li><b>Throughput: three suspects eliminated, one left.</b> Attention was cleared by measurement — 256-wide blocks beat all three alternatives, and switching blocking off makes the step 7.3% slower, so splash attention would win nothing. Expert capacity was cleared too: raising it would add 60% to the MoE cost to recover 14% of tokens. The last candidate is Newton–Schulz inside Muon, and the sweep that settles it is already staged — about half an hour.</li>
+            <li><b>Held-out loss went up after the mixture changed: 2.012 → 2.073.</b> On 24 November the training mixture was rebalanced towards knowledge — Wikipedia 10% as a new source, code down from 18% to 10% — while the held-out set is still measured on the old recipe, so code in it gets dearer. That is the most likely reason, not yet a proven one. A split of the held-out loss by source and a short anneal will tell.</li>
+            <li><b>Throughput: the step is now 550 ms.</b> Training moved onto the Synth-1 engine (FSDP on shard_map, experts laid out by gather) — the same parameters bit for bit, about twice as fast: 119K tokens a second, MFU 15% against 5.9% in September. Dropping activation recomputation measured 15% faster, but real training does not fit in a v5e chip's 16 GB without it, so it stays on.</li>
           </ul>
         </div>
       </section>
@@ -781,7 +771,7 @@ Canberra was laid out in 1913 [2].</pre></div>
               <span class="amt" id="costA">9.3 GB / ckpt</span>
             </div>
             <div class="cost">
-              <div><b>Compute past the free tier</b><p>Training runs in 9-hour Kaggle sessions on a weekly quota. Paid TPU time is what turns a five-week pretrain into a shorter one.</p></div>
+              <div><b>Compute past the free tier</b><p>Training runs in 9-hour Kaggle sessions on a weekly quota. About 1.5M steps are left — roughly 275 TPU hours, or some thirty Kaggle sessions. A dedicated TPU machine is what turns months into weeks.</p></div>
               <span class="amt">9 h / session</span>
             </div>
             <div class="cost">
@@ -791,7 +781,7 @@ Canberra was laid out in 1913 [2].</pre></div>
           </div>
           <div class="form-foot" style="margin-top:26px">
             <span class="form-msg" id="payMsg">Opens Boosty in a new tab.</span>
-            <a class="pill accent magnetic" id="payBtn" href="https://boosty.to/fabrix.com/donate" target="_blank" rel="noopener noreferrer"><span>Support the run<svg class="arw" width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a class="pill accent" id="payBtn" href="https://boosty.to/fabrix.com/donate" target="_blank" rel="noopener noreferrer"><span>Support the run<svg class="arw" width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
           </div>
         </div>
 
@@ -800,8 +790,8 @@ Canberra was laid out in 1913 [2].</pre></div>
           <h3 style="margin-bottom:12px">Questions, corrections, or a use for a model that knows when to shut up</h3>
           <p style="color:var(--ink-3);font-size:16px;margin-bottom:26px">If a number on this page looks wrong, say so — the measurements are all reproducible and a correction is worth more than a compliment. Collaboration on grounded QA and calibration is welcome too.</p>
           <div class="contact-row">
-            <a class="pill ghost magnetic" href="mailto:ssanelabs@gmail.com?subject=Synth-2"><span>ssanelabs@gmail.com</span></a>
-            <button class="pill ghost magnetic" type="button" id="copyMail"><span id="copyMailText">Copy address</span></button>
+            <a class="pill ghost" href="mailto:ssanelabs@gmail.com?subject=Synth-2"><span>ssanelabs@gmail.com</span></a>
+            <button class="pill ghost" type="button" id="copyMail"><span id="copyMailText">Copy address</span></button>
           </div>
         </div>
       </div>
@@ -815,8 +805,8 @@ Canberra was laid out in 1913 [2].</pre></div>
       <h2 class="split-words">Nothing here is measured yet.</h2>
       <p class="anim-up">Stage E is where the numbers get taken. Until then, the honest thing a landing page can show is the run itself.</p>
       <div class="cta-row anim-up">
-        <a class="pill solid magnetic" href="#status"><span>Open the run log<svg class="arw" width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <a class="pill ghost magnetic" href="#top"><span>Back to the demo</span></a>
+        <a class="pill solid" href="#status"><span>Open the run log<svg class="arw" width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3 10 10 3M10 3H4.5M10 3v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="pill ghost" href="#top"><span>Back to the demo</span></a>
       </div>
     </section>
     <footer>
@@ -1448,34 +1438,6 @@ Canberra was laid out in 1913 [2].</pre></div>
     sync();
   })();
 
-  /* cursor — only visible over something you can act on */
-  if(window.matchMedia('(pointer:fine)').matches){
-    var cur=document.getElementById('cur'),ring=document.getElementById('curRing');
-    var cx=gsap.quickTo(cur,"x",{duration:.12,ease:"power3"}),cy=gsap.quickTo(cur,"y",{duration:.12,ease:"power3"}),
-        rx=gsap.quickTo(ring,"x",{duration:.5,ease:"power3"}),ry=gsap.quickTo(ring,"y",{duration:.5,ease:"power3"});
-    var over=0;
-    window.addEventListener('mousemove',function(e){cx(e.clientX);cy(e.clientY);rx(e.clientX);ry(e.clientY);});
-    var targets='a,button,input,select,textarea,.chip,.magnetic,.u,.stage,.card';
-    document.querySelectorAll(targets).forEach(function(node){
-      node.addEventListener('mouseenter',function(){
-        over++;gsap.to([cur,ring],{opacity:1,duration:.25,overwrite:"auto"});
-        gsap.to(ring,{scale:1.6,duration:.35,overwrite:"auto"});
-      });
-      node.addEventListener('mouseleave',function(){
-        over=Math.max(0,over-1);
-        if(!over){gsap.to([cur,ring],{opacity:0,duration:.25,overwrite:"auto"});gsap.to(ring,{scale:1,duration:.3,overwrite:"auto"});}
-      });
-    });
-    document.addEventListener('mouseleave',function(){over=0;gsap.to([cur,ring],{opacity:0,duration:.25});});
-    document.querySelectorAll('.magnetic').forEach(function(node){
-      var mx=gsap.quickTo(node,"x",{duration:.5,ease:"power3"}),my=gsap.quickTo(node,"y",{duration:.5,ease:"power3"});
-      node.addEventListener('mousemove',function(e){
-        var r=node.getBoundingClientRect();
-        mx((e.clientX-(r.left+r.width/2))*.3);my((e.clientY-(r.top+r.height/2))*.4);
-      });
-      node.addEventListener('mouseleave',function(){mx(0);my(0);});
-    });
-  }
 
   window.addEventListener('load',function(){ScrollTrigger.refresh();});
   }
