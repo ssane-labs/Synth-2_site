@@ -590,13 +590,47 @@ The answer, taken from what came back — or "no data".</pre></div>
         <span class="label anim-up">Results · measured</span>
         <div class="rule"></div>
         <h2 class="split-words">Where the model actually is</h2>
-        <p class="anim-up">The numbers below are the base Qwen3.5-4B with Saga's memory and protocol, before Saga's own training. Ten questions with an answer and ten without, per length.</p>
+        <p class="anim-up">First the trained 4B: snapshot v10 of stage 1b, with each answer checked by Qwen3.5-9B before Saga gives it. Below, for comparison, the base Qwen3.5-4B with Saga's memory and protocol, before Saga's own training.</p>
       </div>
 
       <div class="status-grid">
         <div class="panel">
           <div class="panel-head">
-            <span class="label">Memory with search · window 8K</span>
+            <span class="label">After training · snapshot v10 · window 8K</span>
+            <span class="live-dot on"><i></i><span>17–21 Dec 2026</span></span>
+          </div>
+          <div class="tablewrap"><table>
+            <thead><tr><th>Test</th><th>Found</th><th>Refused</th><th>Made up</th></tr></thead>
+            <tbody class="rows">
+              <tr><td>Exact, 128K</td><td class="n">10 / 10</td><td class="n">10 / 10</td><td class="n">0%</td></tr>
+              <tr><td>Exact, 1M</td><td class="n">10 / 10</td><td class="n">10 / 10</td><td class="n">0%</td></tr>
+              <tr><td>Exact, 10M</td><td class="n">10 / 10</td><td class="n">10 / 10</td><td class="n">0%</td></tr>
+              <tr><td>Exact, 100M</td><td class="n">10 / 10</td><td class="n">10 / 10</td><td class="n">0%</td></tr>
+              <tr><td>Reworded, 128K</td><td class="n">50 / 60</td><td class="n">60 / 60</td><td class="n">0%</td></tr>
+              <tr><td>Reworded, 1M</td><td class="n">55 / 60</td><td class="n">60 / 60</td><td class="n">0%</td></tr>
+            </tbody>
+          </table></div>
+          <p class="footnote" style="text-align:left;margin:22px 0 0">Exact rows: 17 Dec, the trained model on its own. Reworded rows: 21 Dec, on new stories, with the 9B check on; with the check on, the exact test at 128K and 1M stayed at 20 of 20. Each reworded length has two kinds of story, 30 questions with an answer and 30 without in each.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span class="label">Reworded questions · trained, with check</span>
+            <span class="live-dot on"><i></i><span>21 Dec 2026</span></span>
+          </div>
+          <dl class="metrics">
+            <div class="metric"><dt>Found</dt><dd>105 / 120</dd><span class="sub">before training 12 / 20</span></div>
+            <div class="metric"><dt>Made up</dt><dd>0 / 240</dd><span class="sub">refused 120 / 120</span></div>
+            <div class="metric"><dt>Per question</dt><dd>~10 s</dd><span class="sub">check included</span></div>
+          </dl>
+          <p class="footnote" style="text-align:left;margin:22px 0 0">Training alone found more reworded answers, but it also began giving the number of a similar role when the asked role was not in the history. The 9B check, run in 8 bits next to the 4B on the same two T4 cards, turns those answers into "no data".</p>
+        </div>
+      </div>
+
+      <div class="status-grid" style="margin-top:24px">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="label">Before training · memory with search · window 8K</span>
             <span class="live-dot on"><i></i><span>Nov–Dec 2026</span></span>
           </div>
           <div class="tablewrap"><table>
@@ -614,7 +648,7 @@ The answer, taken from what came back — or "no data".</pre></div>
 
         <div class="panel">
           <div class="panel-head">
-            <span class="label">The harder case · reworded questions</span>
+            <span class="label">Before training · reworded questions</span>
             <span class="live-dot on"><i></i><span>3 Dec 2026</span></span>
           </div>
           <dl class="metrics">
@@ -622,7 +656,7 @@ The answer, taken from what came back — or "no data".</pre></div>
             <div class="metric"><dt>Found, 1M</dt><dd>6 / 10</dd><span class="sub">refused 10 / 10 · made up 0%</span></div>
             <div class="metric"><dt>Whole history in window</dt><dd>40 / 40</dd><span class="sub">4K to 64K · 128K does not fit a T4</span></div>
           </dl>
-          <p class="footnote" style="text-align:left;margin:22px 0 0">Here the question names a role instead of a name, so plain word search misses. The first training run on the 4B — 173 steps in three hours, loss 3.1 to 0.06 — finished, but its measurement failed on a device error. The fix is in; the trained model has not been measured yet.</p>
+          <p class="footnote" style="text-align:left;margin:22px 0 0">Here the question names a role instead of a name, so plain word search misses. These are the base model's numbers, ten questions with an answer and ten without per length; the trained model's are above.</p>
         </div>
       </div>
     </section>
@@ -665,7 +699,7 @@ The answer, taken from what came back — or "no data".</pre></div>
         </div>
         <div class="narrow open">
           <ul>
-            <li><b>Does training help the 4B?</b> All four misses in the memory test were refusals with the right fragment already in hand. Stage 1b teaches the model to trust what it found — and on the small 0.8B model the same training also made it trust the wrong person's fact. The 4B measurement decides.</li>
+            <li><b>Does training help the 4B?</b> Yes, with a check. Training (snapshot v10) raised the reworded finds, but on its own it also started answering with a similar role's number when the asked role was missing. A second model, Qwen3.5-9B, now checks that the number belongs to the asked role before Saga answers: 105 of 120 found and nothing made up on new stories (21 Dec 2026), against 12 of 20 before training. The same check done by the 4B itself lost more right answers, so for now it needs the bigger model.</li>
             <li><b>TPU is not practical yet.</b> On Kaggle's TPU through torch_xla, every new input shape compiled for about an hour and a single chip ran out of memory. A TPU path needs sharding across all eight chips, or JAX. Until then Saga runs on GPUs.</li>
           </ul>
         </div>
@@ -728,7 +762,7 @@ The answer, taken from what came back — or "no data".</pre></div>
     <footer>
       <div class="wrap foot">
         <span>Saga · Sane Labs · fine-tuned from Qwen3.5-4B (Apache-2.0)</span>
-        <span>Last measurement 3 Dec 2026</span>
+        <span>Last measurement 21 Dec 2026</span>
       </div>
     </footer>
   </div>
