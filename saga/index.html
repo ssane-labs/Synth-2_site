@@ -627,6 +627,21 @@ The answer, taken from what came back — or "no data".</pre></div>
         </div>
       </div>
 
+      <div class="status-grid" style="margin-top:24px;grid-template-columns:1fr">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="label">Second search before refusing · snapshot v10, with check</span>
+            <span class="live-dot on"><i></i><span>24 Dec 2026</span></span>
+          </div>
+          <dl class="metrics">
+            <div class="metric"><dt>Found</dt><dd>218 / 240</dd><span class="sub">same stories without it 209 / 240</span></div>
+            <div class="metric"><dt>Made up</dt><dd>2 / 480</dd><span class="sub">same without it</span></div>
+            <div class="metric"><dt>Exact, 128K and 1M</dt><dd>20 / 20</dd><span class="sub">made up 0 / 40</span></div>
+          </dl>
+          <p class="footnote" style="text-align:left;margin:22px 0 0">Before answering "no data", Saga searches once more with the question itself, and the 9B checks the numbers it finds; an answer is given only if exactly one number passes. Reworded questions at 128K and 1M on six sets of stories: three from 21 Dec and three new. A refusal now takes roughly 15–30 s instead of about 10 s. The rule for accepting a second-search answer was picked on these same stories, so it still has to be confirmed on new ones.</p>
+        </div>
+      </div>
+
       <div class="status-grid" style="margin-top:24px">
         <div class="panel">
           <div class="panel-head">
@@ -700,6 +715,7 @@ The answer, taken from what came back — or "no data".</pre></div>
         <div class="narrow open">
           <ul>
             <li><b>Does training help the 4B?</b> Yes, with a check. Training (snapshot v10) raised the reworded finds, but on its own it also started answering with a similar role's number when the asked role was missing. A second model, Qwen3.5-9B, now checks that the number belongs to the asked role before Saga answers: 105 of 120 found and nothing made up on new stories (21 Dec 2026), against 12 of 20 before training. The same check done by the 4B itself lost more right answers, so for now it needs the bigger model.</li>
+            <li><b>Does a second search help?</b> On 24 Dec, one more search before refusing found 218 of 240 reworded answers against 209 without it, with 2 made up out of 480 either way. The rule was picked on the same stories, so a run on new ones has to confirm it.</li>
             <li><b>TPU is not practical yet.</b> On Kaggle's TPU through torch_xla, every new input shape compiled for about an hour and a single chip ran out of memory. A TPU path needs sharding across all eight chips, or JAX. Until then Saga runs on GPUs.</li>
           </ul>
         </div>
@@ -762,7 +778,7 @@ The answer, taken from what came back — or "no data".</pre></div>
     <footer>
       <div class="wrap foot">
         <span>Saga · Sane Labs · fine-tuned from Qwen3.5-4B (Apache-2.0)</span>
-        <span>Last measurement 21 Dec 2026</span>
+        <span>Last measurement 24 Dec 2026</span>
       </div>
     </footer>
   </div>
